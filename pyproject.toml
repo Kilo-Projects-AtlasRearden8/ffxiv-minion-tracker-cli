@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ffxiv-minion-tracker"
+version = "0.1.0"
+description = "Python CLI for FFXIV players to log collected minions: source, rarity, and acquisition date, with local JSON storage and CSV export."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["ffxiv", "minion", "tracker", "cli", "json", "csv", "local-first", "gaming"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+ffxiv-minion-tracker = "ffxiv_minion_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ffxiv_minion_tracker*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+
+[tool.ruff.lint]
+extend-select = ["B", "UP", "SIM"]
